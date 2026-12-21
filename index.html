@@ -490,42 +490,29 @@
           if (lang === "python") {
             title = `py_${i}.py`;
             code = i % 2 === 0
-              ? `def calc_${i}(n):
-    return n * 2 + ${i}
-
-print(calc_${i}(5))`
-              : `items = [${i}, ${i + 1}, ${i + 2}]
-print(sum(items))`;
+              ? `def calc_${i}(n):\n    return n * 2 + ${i}\n\nprint(calc_${i}(5))`
+              : `items = [${i}, ${i + 1}, ${i + 2}]\nprint(sum(items))`;
             output = i % 2 === 0 ? `${5 * 2 + i}` : `${i + (i + 1) + (i + 2)}`;
             lesson_uz = `[${level}] Python #${i}: funksiya, ro'yxat va natijani chop etish amaliyoti.`;
           } else if (lang === "html") {
             title = `block_${i}.html`;
-            code = `<div class="card">
-  <h3>Module #${i}</h3>
-  <p>Level ${level} glass card</p>
-</div>`;
+            code = `<div class="card">\n  <h3>Module #${i}</h3>\n  <p>Level ${level} glass card</p>\n</div>`;
             output = `<style>body{font-family:sans-serif;background:#0b1120;color:#e2e8f0;display:grid;place-items:center;height:100vh;margin:0}.card{padding:20px 28px;border-radius:14px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.45)}h3{color:#38bdf8;margin-bottom:6px}</style><div class="card"><h3>Module #${i}</h3><p>Level ${level} glass card</p></div>`;
             lesson_uz = `[${level}] HTML #${i}: semantik blok va kartochka tuzilmasi.`;
           } else if (lang === "css") {
             title = `style_${i}.css`;
-            code = `.glass-${i} {
-  backdrop-filter: blur(${6 + (i % 14)}px);
-  border-radius: ${8 + (i % 16)}px;
-}`;
+            code = `.glass-${i} {\n  backdrop-filter: blur(${6 + (i % 14)}px);\n  border-radius: ${8 + (i % 16)}px;\n}`;
             output = `<style>body{background:#0b1120;display:grid;place-items:center;height:100vh;margin:0}.box{padding:24px 34px;color:#fff;font-family:sans-serif;background:rgba(34,211,238,.18);border:1px solid rgba(34,211,238,.5);backdrop-filter:blur(${6 + (i % 14)}px);border-radius:${8 + (i % 16)}px}</style><div class="box">CSS Preview #${i} (${level})</div>`;
             lesson_uz = `[${level}] CSS #${i}: glassmorphism blur va border-radius sozlamalari.`;
           } else if (lang === "js") {
             title = `app_${i}.js`;
-            code = `const score_${i} = ${i} * 10;
-const status = score_${i} >= 500 ? "PRO" : "DEV";
-console.log(status, score_${i});`;
+            code = `const score_${i} = ${i} * 10;\nconst status = score_${i} >= 500 ? "PRO" : "DEV";\nconsole.log(status, score_${i});`;
             output = `${i * 10 >= 500 ? "PRO" : "DEV"} ${i * 10}`;
             lesson_uz = `[${level}] JavaScript #${i}: o'zgaruvchi, ternary operator va console.log.`;
           } else {
             title = `cmd_${i}.sh`;
             code = `echo "Node #${i} [${level}]" && uname -s`;
-            output = `Node #${i} [${level}]
-Linux`;
+            output = `Node #${i} [${level}]\nLinux`;
             lesson_uz = `[${level}] Linux/Bash #${i}: buyruqlarni zanjirli (&&) bajarish.`;
           }
 
@@ -617,8 +604,7 @@ Linux`;
       } else {
         frame.style.display = "none";
         term.style.display = "block";
-        term.textContent = `$ ${sn.title}
-${sn.output}`;
+        term.textContent = `$ ${sn.title}\n${sn.output}`;
       }
     }
 
@@ -640,9 +626,7 @@ ${sn.output}`;
           const cls = typed[i] === expected ? "ch ok" : "ch err";
           html += `<span class="${cls}">${safeChar}</span>`;
         } else if (i === typed.length) {
-          html += `<span class="ch cur">${safeChar === "
-" ? "↵
-" : safeChar}</span>`;
+          html += `<span class="ch cur">${safeChar === "\n" ? "↵\n" : safeChar}</span>`;
         } else {
           html += `<span class="ch">${safeChar}</span>`;
         }
@@ -734,7 +718,6 @@ ${sn.output}`;
       document.getElementById("modalBackdrop").classList.remove("open");
     }
 
-    // Events
     document.querySelectorAll("#langTabs button").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#langTabs button").forEach(b => b.classList.remove("active"));
@@ -883,8 +866,7 @@ ${sn.output}`;
       }
 
       let ch = null;
-      if (e.key === "Enter") ch = "
-";
+      if (e.key === "Enter") ch = "\n";
       else if (e.key.length === 1) ch = e.key;
 
       if (ch !== null && typed.length < sn.code.length) {
