@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeType // Glass Studio v3 — Fullscreen</title>
+  <style>
+    :root {
+      --bg-1: #060911;
+      --bg-2: #0c1424;
+      --accent: #38bdf8;
+      --accent-2: #22d3ee;
+      --ok: #22c55e;
+      --err: #ef4444;
+      --warn: #f59e0b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --glass-alpha: 0.72;
+      --glass-bg: rgba(12, 19, 34, var(--glass-alpha));
+      --border: rgba(148, 163, 184, 0.22);
+      --radius: 16px;
+    }
+
+    [data-theme="emerald"] {
+      --bg-1: #04110d;
+      --bg-2: #09221a;
+      --accent: #34d399;
+      --accent-2: #2dd4bf;
+    }
+
+    [data-theme="violet"] {
+      --bg-1: #0d0719;
+      --bg-2: #1c1033;
+      --accent: #c084fc;
+      --accent-2: #818cf8;
+    }
+
+    [data-theme="obsidian"] {
+      --bg-1: #050506;
+      --bg-2: #111215;
+      --accent: #e2e8f0;
+      --accent-2: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 45%),
+        radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 45%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      background: color-mix(in srgb, var(--accent) 20%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      color: var(--accent);
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button, select, input[type="number"], input[type="text"] {
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    button.active {
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+    }
+
+    .group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(110px, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      padding: 10px 14px;
+    }
+
+    .stat .label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .stat .val {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--accent);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 12px;
+      flex: 1;
+      min-height: 360px;
+    }
+
+    .panel {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: color-mix(in srgb, var(--accent) 20%, transparent);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+
+    .code-area {
+      position: relative;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      flex: 1;
+      outline: none;
+      cursor: text;
+    }
+
+    .ch.ok { color: #4ade80; }
+    .ch.err { color: #f87171; background: rgba(239, 68, 68, 0.22); border-radius: 3px; }
+    .ch.cur {
+      background: color-mix(in srgb, var(--accent) 35%, transparent);
+      border-bottom: 2px solid var(--accent);
+      color: #fff;
+    }
+
+    .lesson-bar {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      background: rgba(2, 6, 23, 0.35);
+    }
+
+    .preview-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      gap: 10px;
+    }
+
+    iframe.sandbox-frame {
+      width: 100%;
+      flex: 1;
+      min-height: 220px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #0b1120;
+    }
+
+    pre.term-out {
+      width: 100%;
+      flex: 1;
+      min-height: 220px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #050811;
+      color: #a7f3d0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+
+    .keyboard {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .key {
+      min-width: 34px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .key.space { min-width: 240px; }
+    .key.active {
+      background: var(--accent);
+      color: #041019;
+      font-weight: 700;
+      border-color: var(--accent);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: min(760px, 96vw);
+      max-height: 85vh;
+      overflow: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .card {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.55);
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="brand-badge">&lt;/&gt;</div>
+        <div>
+          <h1>CodeType // Glass Studio v3</h1>
+          <p>500 ta kod (Python, HTML, CSS, JS, Linux) • A2–C2 • 100% Offline &amp; Fullscreen</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="btnSound" class="active">Sound: Clicky</button>
+        <button id="btnCurriculum">Dars / A2–C2</button>
+        <button id="btnDiag">Diagnostika</button>
+        <button id="btnExportJson">JSON Backup</button>
+        <button id="btnFullscreen">Full Screen</button>
+        <select id="themeSelect" title="Mavzu">
+          <option value="cyan">Cyber Cyan</option>
+          <option value="emerald">Emerald Matrix</option>
+          <option value="violet">Violet Frost</option>
+          <option value="obsidian">Obsidian Clear</option>
+        </select>
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);">
+          Glass
+          <input id="alphaRange" type="range" min="0.35" max="0.95" step="0.05" value="0.72" />
+        </label>
+      </div>
+    </header>
+
+    <section class="filters glass">
+      <div class="group" id="langTabs">
+        <button data-lang="python" class="active">Python</button>
+        <button data-lang="html">HTML</button>
+        <button data-lang="css">CSS</button>
+        <button data-lang="js">JavaScript</button>
+        <button data-lang="linux">Linux/Bash</button>
+        <button data-lang="mixed">Mixed</button>
+      </div>
+
+      <div class="group" id="levelTabs">
+        <button data-level="ALL" class="active">All</button>
+        <button data-level="A2">A2</button>
+        <button data-level="B1">B1</button>
+        <button data-level="B2">B2</button>
+        <button data-level="C1">C1</button>
+        <button data-level="C2">C2</button>
+      </div>
+
+      <div class="group">
+        <input id="jumpId" type="number" min="1" max="100" value="1" style="width:78px;" title="#1..100" />
+        <button id="btnJump">Go</button>
+        <button id="btnPrev">&lt;</button>
+        <button id="btnNext">&gt;</button>
+        <button id="btnRestart">Restart (Tab)</button>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat glass"><div class="label">WPM</div><div class="val" id="statWpm">0</div></div>
+      <div class="stat glass"><div class="label">Accuracy</div><div class="val" id="statAcc">100%</div></div>
+      <div class="stat glass"><div class="label">Errors</div><div class="val" id="statErr">0</div></div>
+      <div class="stat glass"><div class="label">Streak</div><div class="val" id="statStreak">0</div></div>
+      <div class="stat glass"><div class="label">Time</div><div class="val" id="statTime">0s</div></div>
+      <div class="stat glass"><div class="label">Progress</div><div class="val" id="statProg">1/100</div></div>
+    </section>
+
+    <main class="workspace">
+      <section class="panel glass">
+        <div class="panel-head">
+          <div>
+            <strong id="snippetTitle">#1 • vars_1.py</strong>
+            <span class="badge" id="snippetLevel">A2</span>
+          </div>
+          <div class="group">
+            <button id="btnFillDemo">Auto-Type Demo</button>
+            <button id="btnClear">Clear</button>
+          </div>
+        </div>
+        <div class="code-area" id="codeDisplay" tabindex="0"></div>
+        <div class="lesson-bar" id="lessonBox">Dars: O'zgaruvchilar va arifmetik amallar.</div>
+      </section>
+
+      <section class="panel glass">
+        <div class="panel-head">
+          <strong>Natija / Preview</strong>
+          <div class="group">
+            <button id="btnRun" class="active">Run Output</button>
+            <button id="btnToggleView">Hide</button>
+          </div>
+        </div>
+        <div class="preview-body" id="previewBody">
+          <iframe class="sandbox-frame" id="htmlFrame" sandbox="allow-scripts" style="display:none;"></iframe>
+          <pre class="term-out" id="termOut"></pre>
+        </div>
+      </section>
+    </main>
+
+    <section class="keyboard glass" id="keyboard"></section>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal glass">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="modalTitle" style="font-size:17px;">Dars rejasi (A2–C2)</h2>
+        <button id="btnCloseModal">Yopish (Esc)</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "codetype_glass_v3_state";
+    const LANGS = ["python", "html", "css", "js", "linux"];
+    const LEVELS = ["A2", "B1", "B2", "C1", "C2"];
+
+    function levelForIndex(idx) {
+      if (idx < 20) return "A2";
+      if (idx < 40) return "B1";
+      if (idx < 60) return "B2";
+      if (idx < 80) return "C1";
+      return "C2";
+    }
+
+    function buildSnippets() {
+      const all = [];
+      for (const lang of LANGS) {
+        for (let i = 1; i <= 100; i++) {
+          const level = levelForIndex(i - 1);
+          let title = "", code = "", output = "", lesson_uz = "";
+
+          if (lang === "python") {
+            title = `py_${i}.py`;
+            code = i % 2 === 0
+              ? `def calc_${i}(n):
+    return n * 2 + ${i}
+
+print(calc_${i}(5))`
+              : `items = [${i}, ${i + 1}, ${i + 2}]
+print(sum(items))`;
+            output = i % 2 === 0 ? `${5 * 2 + i}` : `${i + (i + 1) + (i + 2)}`;
+            lesson_uz = `[${level}] Python #${i}: funksiya, ro'yxat va natijani chop etish amaliyoti.`;
+          } else if (lang === "html") {
+            title = `block_${i}.html`;
+            code = `<div class="card">
+  <h3>Module #${i}</h3>
+  <p>Level ${level} glass card</p>
+</div>`;
+            output = `<style>body{font-family:sans-serif;background:#0b1120;color:#e2e8f0;display:grid;place-items:center;height:100vh;margin:0}.card{padding:20px 28px;border-radius:14px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.45)}h3{color:#38bdf8;margin-bottom:6px}</style><div class="card"><h3>Module #${i}</h3><p>Level ${level} glass card</p></div>`;
+            lesson_uz = `[${level}] HTML #${i}: semantik blok va kartochka tuzilmasi.`;
+          } else if (lang === "css") {
+            title = `style_${i}.css`;
+            code = `.glass-${i} {
+  backdrop-filter: blur(${6 + (i % 14)}px);
+  border-radius: ${8 + (i % 16)}px;
+}`;
+            output = `<style>body{background:#0b1120;display:grid;place-items:center;height:100vh;margin:0}.box{padding:24px 34px;color:#fff;font-family:sans-serif;background:rgba(34,211,238,.18);border:1px solid rgba(34,211,238,.5);backdrop-filter:blur(${6 + (i % 14)}px);border-radius:${8 + (i % 16)}px}</style><div class="box">CSS Preview #${i} (${level})</div>`;
+            lesson_uz = `[${level}] CSS #${i}: glassmorphism blur va border-radius sozlamalari.`;
+          } else if (lang === "js") {
+            title = `app_${i}.js`;
+            code = `const score_${i} = ${i} * 10;
+const status = score_${i} >= 500 ? "PRO" : "DEV";
+console.log(status, score_${i});`;
+            output = `${i * 10 >= 500 ? "PRO" : "DEV"} ${i * 10}`;
+            lesson_uz = `[${level}] JavaScript #${i}: o'zgaruvchi, ternary operator va console.log.`;
+          } else {
+            title = `cmd_${i}.sh`;
+            code = `echo "Node #${i} [${level}]" && uname -s`;
+            output = `Node #${i} [${level}]
+Linux`;
+            lesson_uz = `[${level}] Linux/Bash #${i}: buyruqlarni zanjirli (&&) bajarish.`;
+          }
+
+          all.push({ id: i, lang, level, title, code, output, lesson_uz });
+        }
+      }
+      return all;
+    }
+
+    const SNIPPETS = buildSnippets();
+
+    function loadState() {
+      const fallback = {
+        version: 3,
+        lang: "python",
+        level: "ALL",
+        index: 0,
+        theme: "cyan",
+        alpha: 0.72,
+        sound: true,
+        history: []
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return { ...fallback, ...parsed, version: 3 };
+      } catch {
+        return fallback;
+      }
+    }
+
+    let state = loadState();
+    let typed = "";
+    let errors = 0;
+    let streak = 0;
+    let startTime = null;
+    let timerId = null;
+    let elapsed = 0;
+    let audioCtx = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        state.history = state.history.slice(-10);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+    }
+
+    function playClick() {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = 520 + Math.random() * 140;
+        gain.gain.value = 0.03;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.025);
+      } catch {}
+    }
+
+    function filteredSnippets() {
+      if (state.lang === "mixed") {
+        return SNIPPETS.filter(s => state.level === "ALL" || s.level === state.level);
+      }
+      return SNIPPETS.filter(s => s.lang === state.lang && (state.level === "ALL" || s.level === state.level));
+    }
+
+    function currentSnippet() {
+      const list = filteredSnippets();
+      if (!list.length) return SNIPPETS[0];
+      const safeIdx = ((state.index % list.length) + list.length) % list.length;
+      state.index = safeIdx;
+      return list[safeIdx];
+    }
+
+    function renderOutput(sn) {
+      const frame = document.getElementById("htmlFrame");
+      const term = document.getElementById("termOut");
+      if (sn.lang === "html" || sn.lang === "css") {
+        frame.style.display = "block";
+        term.style.display = "none";
+        frame.srcdoc = sn.output;
+      } else {
+        frame.style.display = "none";
+        term.style.display = "block";
+        term.textContent = `$ ${sn.title}
+${sn.output}`;
+      }
+    }
+
+    function renderCode() {
+      const sn = currentSnippet();
+      const display = document.getElementById("codeDisplay");
+      document.getElementById("snippetTitle").textContent = `#${sn.id} • ${sn.title}`;
+      document.getElementById("snippetLevel").textContent = sn.level;
+      document.getElementById("lessonBox").textContent = sn.lesson_uz;
+
+      const list = filteredSnippets();
+      document.getElementById("statProg").textContent = `${state.index + 1}/${list.length}`;
+
+      let html = "";
+      for (let i = 0; i < sn.code.length; i++) {
+        const expected = sn.code[i];
+        const safeChar = expected === "<" ? "&lt;" : expected === "&" ? "&amp;" : expected;
+        if (i < typed.length) {
+          const cls = typed[i] === expected ? "ch ok" : "ch err";
+          html += `<span class="${cls}">${safeChar}</span>`;
+        } else if (i === typed.length) {
+          html += `<span class="ch cur">${safeChar === "
+" ? "↵
+" : safeChar}</span>`;
+        } else {
+          html += `<span class="ch">${safeChar}</span>`;
+        }
+      }
+      display.innerHTML = html;
+      updateStats(sn);
+    }
+
+    function updateStats(sn) {
+      const total = typed.length;
+      const correct = [...typed].filter((c, i) => c === sn.code[i]).length;
+      const acc = total ? Math.max(0, Math.round((correct / total) * 100)) : 100;
+      const mins = Math.max(elapsed / 60, 1 / 60);
+      const wpm = Math.round((correct / 5) / mins);
+
+      document.getElementById("statWpm").textContent = total ? wpm : 0;
+      document.getElementById("statAcc").textContent = `${acc}%`;
+      document.getElementById("statErr").textContent = errors;
+      document.getElementById("statStreak").textContent = streak;
+      document.getElementById("statTime").textContent = `${elapsed}s`;
+    }
+
+    function resetTyping() {
+      typed = "";
+      errors = 0;
+      streak = 0;
+      elapsed = 0;
+      startTime = null;
+      clearInterval(timerId);
+      timerId = null;
+      renderCode();
+    }
+
+    function startTimerIfNeeded() {
+      if (timerId) return;
+      startTime = Date.now();
+      timerId = setInterval(() => {
+        elapsed = Math.floor((Date.now() - startTime) / 1000);
+        updateStats(currentSnippet());
+      }, 500);
+    }
+
+    function buildKeyboard() {
+      const rows = [
+        ["1","2","3","4","5","6","7","8","9","0","-","="],
+        ["q","w","e","r","t","y","u","i","o","p","[","]"],
+        ["a","s","d","f","g","h","j","k","l",";","'"],
+        ["z","x","c","v","b","n","m",",",".","/"],
+        ["SPACE"]
+      ];
+      const kb = document.getElementById("keyboard");
+      kb.innerHTML = "";
+      for (const r of rows) {
+        const div = document.createElement("div");
+        div.className = "kb-row";
+        for (const k of r) {
+          const el = document.createElement("div");
+          el.className = k === "SPACE" ? "key space" : "key";
+          el.dataset.key = k;
+          el.textContent = k;
+          div.appendChild(el);
+        }
+        kb.appendChild(div);
+      }
+    }
+
+    function highlightKey(key) {
+      const norm = key === " " ? "SPACE" : key.toLowerCase();
+      document.querySelectorAll(".key").forEach(el => {
+        el.classList.toggle("active", el.dataset.key === norm);
+      });
+    }
+
+    function applyTheme() {
+      if (state.theme === "cyan") document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.style.setProperty("--glass-alpha", state.alpha);
+      document.getElementById("themeSelect").value = state.theme;
+      document.getElementById("alphaRange").value = state.alpha;
+    }
+
+    function openModal(title, html) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalContent").innerHTML = html;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    // Events
+    document.querySelectorAll("#langTabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#langTabs button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.lang = btn.dataset.lang;
+        state.index = 0;
+        saveState();
+        resetTyping();
+        renderOutput(currentSnippet());
+      });
+    });
+
+    document.querySelectorAll("#levelTabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#levelTabs button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.level = btn.dataset.level;
+        state.index = 0;
+        saveState();
+        resetTyping();
+        renderOutput(currentSnippet());
+      });
+    });
+
+    document.getElementById("btnJump").addEventListener("click", () => {
+      const target = Number(document.getElementById("jumpId").value) || 1;
+      const list = filteredSnippets();
+      const idx = list.findIndex(s => s.id === target);
+      state.index = idx >= 0 ? idx : 0;
+      saveState();
+      resetTyping();
+      renderOutput(currentSnippet());
+    });
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      state.index--;
+      saveState();
+      resetTyping();
+      renderOutput(currentSnippet());
+    });
+
+    document.getElementById("btnNext").addEventListener("click", () => {
+      state.index++;
+      saveState();
+      resetTyping();
+      renderOutput(currentSnippet());
+    });
+
+    document.getElementById("btnRestart").addEventListener("click", resetTyping);
+    document.getElementById("btnClear").addEventListener("click", resetTyping);
+
+    document.getElementById("btnFillDemo").addEventListener("click", () => {
+      const sn = currentSnippet();
+      typed = sn.code;
+      streak = sn.code.length;
+      elapsed = Math.max(elapsed, 4);
+      state.history.push({ ts: new Date().toISOString(), lang: sn.lang, id: sn.id, level: sn.level });
+      saveState();
+      renderCode();
+      renderOutput(sn);
+    });
+
+    document.getElementById("btnRun").addEventListener("click", () => renderOutput(currentSnippet()));
+
+    document.getElementById("btnToggleView").addEventListener("click", (e) => {
+      const body = document.getElementById("previewBody");
+      const hidden = body.style.display === "none";
+      body.style.display = hidden ? "flex" : "none";
+      e.target.textContent = hidden ? "Hide" : "Show";
+    });
+
+    document.getElementById("btnSound").addEventListener("click", (e) => {
+      state.sound = !state.sound;
+      e.target.textContent = state.sound ? "Sound: Clicky" : "Sound: Mute";
+      e.target.classList.toggle("active", state.sound);
+      saveState();
+    });
+
+    document.getElementById("btnFullscreen").addEventListener("click", () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+
+    document.getElementById("themeSelect").addEventListener("change", (e) => {
+      state.theme = e.target.value;
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById("alphaRange").addEventListener("input", (e) => {
+      state.alpha = Number(e.target.value);
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById("btnCurriculum").addEventListener("click", () => {
+      openModal("Dars rejasi (A2–C2)", `
+        <div class="modal-grid">
+          <div class="card"><strong>A2 (#1–20)</strong><br>Asosiy sintaksis va o'zgaruvchilar.</div>
+          <div class="card"><strong>B1 (#21–40)</strong><br>Funksiyalar va oddiy strukturalar.</div>
+          <div class="card"><strong>B2 (#41–60)</strong><br>Modullar va amaliy patternlar.</div>
+          <div class="card"><strong>C1 (#61–80)</strong><br>Murakkab mantiq va optimizatsiya.</div>
+          <div class="card"><strong>C2 (#81–100)</strong><br>Arxitektura va yuqori tezlik.</div>
+        </div>
+      `);
+    });
+
+    document.getElementById("btnDiag").addEventListener("click", () => {
+      openModal("Diagnostika (v3)", `
+        <div class="card">
+          <p><strong>Snippets:</strong> ${SNIPPETS.length} ta (5 til × 100)</p>
+          <p><strong>Storage key:</strong> ${STORAGE_KEY}</p>
+          <p><strong>History count:</strong> ${state.history.length}</p>
+          <p><strong>External CDN:</strong> 0 (100% Offline)</p>
+        </div>
+      `);
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ state, totalSnippets: SNIPPETS.length }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "codetype_glass_v3_backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnCloseModal").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeModal(); return; }
+      if (e.key === "Tab") { e.preventDefault(); resetTyping(); return; }
+      if (document.getElementById("modalBackdrop").classList.contains("open")) return;
+      if (["INPUT", "SELECT"].includes(document.activeElement.tagName)) return;
+
+      const sn = currentSnippet();
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        typed = typed.slice(0, -1);
+        renderCode();
+        return;
+      }
+
+      let ch = null;
+      if (e.key === "Enter") ch = "
+";
+      else if (e.key.length === 1) ch = e.key;
+
+      if (ch !== null && typed.length < sn.code.length) {
+        e.preventDefault();
+        startTimerIfNeeded();
+        playClick();
+        highlightKey(ch);
+        const expected = sn.code[typed.length];
+        typed += ch;
+        if (ch === expected) {
+          streak++;
+        } else {
+          errors++;
+          streak = 0;
+        }
+        renderCode();
+        if (typed.length === sn.code.length) {
+          clearInterval(timerId);
+          timerId = null;
+          state.history.push({ ts: new Date().toISOString(), lang: sn.lang, id: sn.id, level: sn.level });
+          saveState();
+          renderOutput(sn);
+        }
+      }
+    });
+
+    buildKeyboard();
+    applyTheme();
+    renderCode();
+    renderOutput(currentSnippet());
+  </script>
+</body>
+</html>
