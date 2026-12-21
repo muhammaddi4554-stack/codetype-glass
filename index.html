@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CodeType // Glass Studio v3 — 500 ta kod (Python, HTML, CSS, JS, Linux/Bash) bilan A2–C2 tez yozish va amaliyot platformasi." />
+  <meta name="robots" content="index, follow" />
   <title>CodeType // Glass Studio v3 — Fullscreen</title>
   <style>
     :root {
@@ -42,11 +44,7 @@
       --accent-2: #94a3b8;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
@@ -62,7 +60,6 @@
 
     .app {
       width: 100%;
-      max-width: none;
       min-height: 100vh;
       padding: 12px 16px;
       display: flex;
@@ -87,11 +84,7 @@
       padding: 12px 16px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .brand-badge {
       width: 36px;
@@ -105,22 +98,10 @@
       color: var(--accent);
     }
 
-    .brand h1 {
-      font-size: 16px;
-      letter-spacing: 0.3px;
-    }
+    .brand h1 { font-size: 16px; letter-spacing: 0.3px; }
+    .brand p { font-size: 12px; color: var(--muted); }
 
-    .brand p {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     button, select, input[type="number"], input[type="text"] {
       background: rgba(15, 23, 42, 0.72);
@@ -133,10 +114,7 @@
       transition: 0.15s ease;
     }
 
-    button:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
+    button:hover { border-color: var(--accent); transform: translateY(-1px); }
 
     button.active {
       background: color-mix(in srgb, var(--accent) 22%, transparent);
@@ -153,12 +131,7 @@
       padding: 10px 14px;
     }
 
-    .group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
+    .group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
     .stats {
       display: grid;
@@ -166,23 +139,9 @@
       gap: 10px;
     }
 
-    .stat {
-      padding: 10px 14px;
-    }
-
-    .stat .label {
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-
-    .stat .val {
-      font-size: 20px;
-      font-weight: 700;
-      margin-top: 2px;
-      color: var(--accent);
-    }
+    .stat { padding: 10px 14px; }
+    .stat .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .stat .val { font-size: 20px; font-weight: 700; margin-top: 2px; color: var(--accent); }
 
     .workspace {
       display: grid;
@@ -192,11 +151,7 @@
       min-height: 360px;
     }
 
-    .panel {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
+    .panel { display: flex; flex-direction: column; overflow: hidden; }
 
     .panel-head {
       display: flex;
@@ -247,13 +202,7 @@
       background: rgba(2, 6, 23, 0.35);
     }
 
-    .preview-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 12px;
-      gap: 10px;
-    }
+    .preview-body { flex: 1; display: flex; flex-direction: column; padding: 12px; gap: 10px; }
 
     iframe.sandbox-frame {
       width: 100%;
@@ -279,18 +228,8 @@
       white-space: pre-wrap;
     }
 
-    .keyboard {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .kb-row {
-      display: flex;
-      justify-content: center;
-      gap: 5px;
-    }
+    .keyboard { padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .kb-row { display: flex; justify-content: center; gap: 5px; }
 
     .key {
       min-width: 34px;
@@ -306,12 +245,7 @@
     }
 
     .key.space { min-width: 240px; }
-    .key.active {
-      background: var(--accent);
-      color: #041019;
-      font-weight: 700;
-      border-color: var(--accent);
-    }
+    .key.active { background: var(--accent); color: #041019; font-weight: 700; border-color: var(--accent); }
 
     .modal-backdrop {
       position: fixed;
@@ -337,11 +271,7 @@
       gap: 12px;
     }
 
-    .modal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-    }
+    .modal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
 
     .card {
       padding: 12px;
@@ -470,7 +400,6 @@
   <script>
     const STORAGE_KEY = "codetype_glass_v3_state";
     const LANGS = ["python", "html", "css", "js", "linux"];
-    const LEVELS = ["A2", "B1", "B2", "C1", "C2"];
 
     function levelForIndex(idx) {
       if (idx < 20) return "A2";
@@ -525,39 +454,22 @@
     const SNIPPETS = buildSnippets();
 
     function loadState() {
-      const fallback = {
-        version: 3,
-        lang: "python",
-        level: "ALL",
-        index: 0,
-        theme: "cyan",
-        alpha: 0.72,
-        sound: true,
-        history: []
-      };
+      const fallback = { version: 3, lang: "python", level: "ALL", index: 0, theme: "cyan", alpha: 0.72, sound: true, history: [] };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        return { ...fallback, ...parsed, version: 3 };
+        return { ...fallback, ...JSON.parse(raw), version: 3 };
       } catch {
         return fallback;
       }
     }
 
     let state = loadState();
-    let typed = "";
-    let errors = 0;
-    let streak = 0;
-    let startTime = null;
-    let timerId = null;
-    let elapsed = 0;
-    let audioCtx = null;
+    let typed = "", errors = 0, streak = 0, startTime = null, timerId = null, elapsed = 0, audioCtx = null;
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch {
         state.history = state.history.slice(-10);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
       }
@@ -580,9 +492,7 @@
     }
 
     function filteredSnippets() {
-      if (state.lang === "mixed") {
-        return SNIPPETS.filter(s => state.level === "ALL" || s.level === state.level);
-      }
+      if (state.lang === "mixed") return SNIPPETS.filter(s => state.level === "ALL" || s.level === state.level);
       return SNIPPETS.filter(s => s.lang === state.lang && (state.level === "ALL" || s.level === state.level));
     }
 
@@ -623,8 +533,7 @@
         const expected = sn.code[i];
         const safeChar = expected === "<" ? "&lt;" : expected === "&" ? "&amp;" : expected;
         if (i < typed.length) {
-          const cls = typed[i] === expected ? "ch ok" : "ch err";
-          html += `<span class="${cls}">${safeChar}</span>`;
+          html += `<span class="${typed[i] === expected ? "ch ok" : "ch err"}">${safeChar}</span>`;
         } else if (i === typed.length) {
           html += `<span class="ch cur">${safeChar === "\n" ? "↵\n" : safeChar}</span>`;
         } else {
@@ -650,13 +559,8 @@
     }
 
     function resetTyping() {
-      typed = "";
-      errors = 0;
-      streak = 0;
-      elapsed = 0;
-      startTime = null;
-      clearInterval(timerId);
-      timerId = null;
+      typed = ""; errors = 0; streak = 0; elapsed = 0; startTime = null;
+      clearInterval(timerId); timerId = null;
       renderCode();
     }
 
@@ -695,9 +599,7 @@
 
     function highlightKey(key) {
       const norm = key === " " ? "SPACE" : key.toLowerCase();
-      document.querySelectorAll(".key").forEach(el => {
-        el.classList.toggle("active", el.dataset.key === norm);
-      });
+      document.querySelectorAll(".key").forEach(el => el.classList.toggle("active", el.dataset.key === norm));
     }
 
     function applyTheme() {
@@ -714,19 +616,14 @@
       document.getElementById("modalBackdrop").classList.add("open");
     }
 
-    function closeModal() {
-      document.getElementById("modalBackdrop").classList.remove("open");
-    }
+    function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
 
     document.querySelectorAll("#langTabs button").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#langTabs button").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        state.lang = btn.dataset.lang;
-        state.index = 0;
-        saveState();
-        resetTyping();
-        renderOutput(currentSnippet());
+        state.lang = btn.dataset.lang; state.index = 0;
+        saveState(); resetTyping(); renderOutput(currentSnippet());
       });
     });
 
@@ -734,11 +631,8 @@
       btn.addEventListener("click", () => {
         document.querySelectorAll("#levelTabs button").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        state.level = btn.dataset.level;
-        state.index = 0;
-        saveState();
-        resetTyping();
-        renderOutput(currentSnippet());
+        state.level = btn.dataset.level; state.index = 0;
+        saveState(); resetTyping(); renderOutput(currentSnippet());
       });
     });
 
@@ -747,41 +641,22 @@
       const list = filteredSnippets();
       const idx = list.findIndex(s => s.id === target);
       state.index = idx >= 0 ? idx : 0;
-      saveState();
-      resetTyping();
-      renderOutput(currentSnippet());
+      saveState(); resetTyping(); renderOutput(currentSnippet());
     });
 
-    document.getElementById("btnPrev").addEventListener("click", () => {
-      state.index--;
-      saveState();
-      resetTyping();
-      renderOutput(currentSnippet());
-    });
-
-    document.getElementById("btnNext").addEventListener("click", () => {
-      state.index++;
-      saveState();
-      resetTyping();
-      renderOutput(currentSnippet());
-    });
-
+    document.getElementById("btnPrev").addEventListener("click", () => { state.index--; saveState(); resetTyping(); renderOutput(currentSnippet()); });
+    document.getElementById("btnNext").addEventListener("click", () => { state.index++; saveState(); resetTyping(); renderOutput(currentSnippet()); });
     document.getElementById("btnRestart").addEventListener("click", resetTyping);
     document.getElementById("btnClear").addEventListener("click", resetTyping);
 
     document.getElementById("btnFillDemo").addEventListener("click", () => {
       const sn = currentSnippet();
-      typed = sn.code;
-      streak = sn.code.length;
-      elapsed = Math.max(elapsed, 4);
+      typed = sn.code; streak = sn.code.length; elapsed = Math.max(elapsed, 4);
       state.history.push({ ts: new Date().toISOString(), lang: sn.lang, id: sn.id, level: sn.level });
-      saveState();
-      renderCode();
-      renderOutput(sn);
+      saveState(); renderCode(); renderOutput(sn);
     });
 
     document.getElementById("btnRun").addEventListener("click", () => renderOutput(currentSnippet()));
-
     document.getElementById("btnToggleView").addEventListener("click", (e) => {
       const body = document.getElementById("previewBody");
       const hidden = body.style.display === "none";
@@ -801,17 +676,8 @@
       else document.exitFullscreen?.().catch(() => {});
     });
 
-    document.getElementById("themeSelect").addEventListener("change", (e) => {
-      state.theme = e.target.value;
-      saveState();
-      applyTheme();
-    });
-
-    document.getElementById("alphaRange").addEventListener("input", (e) => {
-      state.alpha = Number(e.target.value);
-      saveState();
-      applyTheme();
-    });
+    document.getElementById("themeSelect").addEventListener("change", (e) => { state.theme = e.target.value; saveState(); applyTheme(); });
+    document.getElementById("alphaRange").addEventListener("input", (e) => { state.alpha = Number(e.target.value); saveState(); applyTheme(); });
 
     document.getElementById("btnCurriculum").addEventListener("click", () => {
       openModal("Dars rejasi (A2–C2)", `
@@ -840,16 +706,12 @@
       const blob = new Blob([JSON.stringify({ state, totalSnippets: SNIPPETS.length }, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "codetype_glass_v3_backup.json";
-      a.click();
+      a.href = url; a.download = "codetype_glass_v3_backup.json"; a.click();
       URL.revokeObjectURL(url);
     });
 
     document.getElementById("btnCloseModal").addEventListener("click", closeModal);
-    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
-      if (e.target.id === "modalBackdrop") closeModal();
-    });
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => { if (e.target.id === "modalBackdrop") closeModal(); });
 
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { closeModal(); return; }
@@ -858,37 +720,23 @@
       if (["INPUT", "SELECT"].includes(document.activeElement.tagName)) return;
 
       const sn = currentSnippet();
-      if (e.key === "Backspace") {
-        e.preventDefault();
-        typed = typed.slice(0, -1);
-        renderCode();
-        return;
-      }
+      if (e.key === "Backspace") { e.preventDefault(); typed = typed.slice(0, -1); renderCode(); return; }
 
       let ch = null;
       if (e.key === "Enter") ch = "\n";
       else if (e.key.length === 1) ch = e.key;
 
       if (ch !== null && typed.length < sn.code.length) {
-        e.preventDefault();
-        startTimerIfNeeded();
-        playClick();
-        highlightKey(ch);
+        e.preventDefault(); startTimerIfNeeded(); playClick(); highlightKey(ch);
         const expected = sn.code[typed.length];
         typed += ch;
-        if (ch === expected) {
-          streak++;
-        } else {
-          errors++;
-          streak = 0;
-        }
+        if (ch === expected) streak++;
+        else { errors++; streak = 0; }
         renderCode();
         if (typed.length === sn.code.length) {
-          clearInterval(timerId);
-          timerId = null;
+          clearInterval(timerId); timerId = null;
           state.history.push({ ts: new Date().toISOString(), lang: sn.lang, id: sn.id, level: sn.level });
-          saveState();
-          renderOutput(sn);
+          saveState(); renderOutput(sn);
         }
       }
     });
